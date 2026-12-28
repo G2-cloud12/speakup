@@ -63,7 +63,7 @@ export function Onboarding({ initialProfile, settings, onAskMicConsent, onFinish
         {/* Progress bar */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <div style={{ width: 32, height: 32, borderRadius: 10, background: 'var(--brand-indigo)', color: '#fff', display: 'grid', placeItems: 'center', fontWeight: 800 }}>
+            <div style={{ width: 32, height: 32, borderRadius: 10, background: 'var(--brand-indigo)', color: 'var(--text-on-brand)', display: 'grid', placeItems: 'center', fontWeight: 800 }}>
               S
             </div>
             <span style={{ fontWeight: 800, fontSize: '1.15rem' }}>SpeakUp</span>

@@ -89,11 +89,7 @@ export function loadSettings(): AppSettings {
   try {
     const raw = localStorage.getItem(KEYS.settings);
     if (!raw) {
-      const prefersDark =
-        typeof window !== 'undefined' &&
-        window.matchMedia &&
-        window.matchMedia('(prefers-color-scheme: dark)').matches;
-      return { ...defaultSettings, theme: prefersDark ? 'dark' : 'light' };
+      return { ...defaultSettings, theme: 'light' };
     }
     return { ...defaultSettings, ...JSON.parse(raw) };
   } catch {

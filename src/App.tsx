@@ -129,8 +129,8 @@ export function App() {
                 width: 34,
                 height: 34,
                 borderRadius: 10,
-                background: 'var(--brand-indigo)',
-                color: '#fff',
+                background: 'var(--nav-active-bg)',
+                color: 'var(--nav-active-text)',
                 display: 'grid',
                 placeItems: 'center',
                 fontWeight: 800,
@@ -138,13 +138,13 @@ export function App() {
             >
               S
             </div>
-            <span style={{ fontWeight: 800, fontSize: '1.2rem' }}>SpeakUp</span>
+            <span style={{ fontWeight: 800, fontSize: '1.2rem', color: 'var(--sidebar-text)' }}>SpeakUp</span>
           </div>
 
           <button
             type="button"
-            className="btn btn-ghost"
-            style={{ padding: '0.45rem' }}
+            className="btn"
+            style={{ padding: '0.45rem', background: 'transparent', color: 'var(--sidebar-text)' }}
             onClick={toggleTheme}
             aria-label={`Switch to ${settings.theme === 'light' ? 'dark' : 'light'} mode`}
             title={`Switch to ${settings.theme === 'light' ? 'dark' : 'light'} mode`}
@@ -162,14 +162,7 @@ export function App() {
                 type="button"
                 onClick={() => handleNavigate(id)}
                 aria-current={active ? 'page' : undefined}
-                className="btn"
-                style={{
-                  justifyContent: 'flex-start',
-                  background: active ? 'var(--brand-indigo-soft)' : 'transparent',
-                  color: active ? 'var(--brand-indigo)' : 'var(--text-secondary)',
-                  fontWeight: active ? 700 : 500,
-                  padding: '0.65rem 0.85rem',
-                }}
+                className={`btn sidebar-nav-btn ${active ? 'is-active' : ''}`}
               >
                 <Icon size={18} /> {label}
               </button>
@@ -177,9 +170,9 @@ export function App() {
           })}
         </nav>
 
-        <div style={{ padding: '0.75rem', borderRadius: 'var(--radius-sm)', background: 'var(--bg-canvas)', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-          <strong style={{ color: 'var(--text-primary)' }}>Local-First Privacy</strong>
-          <div>Recordings stay in your browser&apos;s IndexedDB.</div>
+        <div style={{ padding: '0.75rem', borderRadius: 'var(--radius-sm)', background: 'var(--sidebar-hover)', fontSize: '0.82rem', color: 'var(--sidebar-text)' }}>
+          <strong>Local-First Privacy</strong>
+          <div style={{ opacity: 0.88 }}>Recordings stay in your browser&apos;s IndexedDB.</div>
         </div>
       </aside>
 
@@ -187,7 +180,7 @@ export function App() {
       <div>
         <header className="mobile-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <div style={{ width: 28, height: 28, borderRadius: 8, background: 'var(--brand-indigo)', color: '#fff', display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: '0.9rem' }}>
+            <div style={{ width: 28, height: 28, borderRadius: 8, background: 'var(--brand-indigo)', color: 'var(--text-on-brand)', display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: '0.9rem' }}>
               S
             </div>
             <span style={{ fontWeight: 800, fontSize: '1.1rem' }}>SpeakUp</span>

@@ -59,31 +59,28 @@ export function HomeView({ profile, attempts, onNavigate, onDismissGuide }: Prop
       )}
 
       {/* Hero: Today's Practice + Continue Button */}
-      <div
-        className="card"
-        style={{
-          padding: '1.65rem',
-          background: 'linear-gradient(135deg, var(--bg-surface) 0%, var(--brand-indigo-soft) 100%)',
-          borderColor: 'var(--brand-indigo)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '1.1rem',
-        }}
-      >
+      <div className="hero-plan">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
-            <span className="badge badge-indigo" style={{ marginBottom: '0.6rem' }}>
+            <span
+              className="badge"
+              style={{
+                marginBottom: '0.6rem',
+                background: 'var(--step-bg)',
+                color: 'var(--step-text)',
+              }}
+            >
               Today&apos;s {profile.dailyMinutes}-Min Plan ({doneCount}/{plan.length} done)
             </span>
-            <h2 style={{ margin: '0 0 0.35rem', fontSize: '1.4rem' }}>
+            <h2 style={{ margin: '0 0 0.35rem', fontSize: '1.4rem', color: 'var(--plan-text)' }}>
               {doneCount === plan.length ? 'All daily steps complete! Great work.' : `Up next: ${nextStep.title}`}
             </h2>
-            <p style={{ margin: 0, color: 'var(--text-secondary)' }}>{nextStep.subtitle}</p>
+            <p style={{ margin: 0, color: 'var(--plan-text)', opacity: 0.9 }}>{nextStep.subtitle}</p>
           </div>
 
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-plan-cta"
             style={{ padding: '0.85rem 1.5rem', fontSize: '1rem' }}
             onClick={() => onNavigate(nextStep.tab, nextStep.itemId)}
           >
@@ -100,20 +97,16 @@ export function HomeView({ profile, attempts, onNavigate, onDismissGuide }: Prop
                 key={step.id}
                 type="button"
                 onClick={() => onNavigate(step.tab, step.itemId)}
-                className="card card-interactive"
+                className="plan-step"
                 style={{
-                  textAlign: 'left',
-                  cursor: 'pointer',
-                  padding: '0.9rem 1rem',
-                  background: done ? 'var(--brand-emerald-soft)' : 'var(--bg-surface)',
-                  borderColor: done ? 'var(--brand-emerald)' : 'var(--border-subtle)',
+                  borderColor: done ? 'var(--step-text)' : 'var(--border-subtle)',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.25rem' }}>
-                  <span style={{ fontSize: '0.78rem', fontWeight: 700, color: done ? 'var(--brand-emerald)' : 'var(--text-muted)' }}>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 700, opacity: 0.85 }}>
                     STEP {i + 1} • {step.minutes} MIN
                   </span>
-                  {done && <CheckCircle2 size={16} color="var(--brand-emerald)" />}
+                  {done && <CheckCircle2 size={16} />}
                 </div>
                 <div style={{ fontWeight: 700, fontSize: '0.98rem' }}>{step.title}</div>
               </button>
