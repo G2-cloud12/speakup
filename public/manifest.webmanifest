@@ -3,8 +3,8 @@
   "short_name": "SpeakUp",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0B1020",
-  "theme_color": "#4F46E5",
+  "background_color": "#F5EFE0",
+  "theme_color": "#2F5D46",
   "icons": [
     {
       "src": "./icon.svg",
